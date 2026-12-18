@@ -120,5 +120,4 @@
   // Inicio: panel abierto con bienvenida y preguntas sugeridas
   mensajeBot(datos.bienvenida);
   mostrarSugerencias();
-  abrir();
 })();
