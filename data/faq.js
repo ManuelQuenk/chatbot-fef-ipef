@@ -8,7 +8,7 @@
  *     pregunta: "Texto del botón sugerido",
  *     palabras: ["palabra clave", "otra frase"],   // sin tildes ni mayúsculas
  *     respuesta: "Respuesta corta.",
- *     pasos: ["Paso 1", "Paso 2"],                 // opcional (guía paso a paso)
+ *     pasos: ["Paso 1", "Paso 2"],                 // opcional
  *     enlaces: [{ texto: "Nombre", url: "https://..." }],  // opcional (https: o mailto:)
  *     fuente: "Nombre del documento, página X"     // para que admin pueda verificar
  *   },
@@ -17,16 +17,22 @@
  *  - Página de inicio de la web (captura del 15/12/2026)
  *  - doc_LEAF.pdf: «Preinscripciones de aspirantes a cursar el ciclo lectivo 2027»
  *    (Licenciatura en Entrenamiento y Actividad Física)
+ *  - doc_PEF.pdf: mismo documento para el Profesorado de Educación Física
+ *
+ * Los dos documentos coinciden en fechas, pasos, documentación, mail y links, por eso las
+ * respuestas de ingreso valen para ambas carreras. Si algún día difieren, separar la entrada
+ * en una por carrera.
  *
  * IMPORTANTE: las fechas vencen. Revisar este archivo cada vez que cambien las fechas del ingreso.
  */
+
 (function () {
-  var DOC = "Documento informativo de preinscripción 2027 (doc_LEAF.pdf)";
+  var DOC = "Documentos informativos de preinscripción 2027 (doc_LEAF.pdf y doc_PEF.pdf)";
   var MAIL_INGRESO = "ingreso.fef@upc.edu.ar";
 
   window.FAQ_DATA = {
     bienvenida:
-      "¡Hola! Soy el asistente virtual para ingresantes. Puedo ayudarte con el ingreso a la Licenciatura en Entrenamiento y Actividad Física 2027: fechas, documentación, ficha médica y más. ¿Qué necesitás saber?",
+      "¡Hola! Soy el asistente virtual para ingresantes. Puedo ayudarte con el ingreso 2027 a la Licenciatura en Entrenamiento y Actividad Física y al Profesorado de Educación Física: fechas, documentación, ficha médica y más. ¿Qué necesitás saber?",
     noEncontrado:
       "No encontré una respuesta para eso. Probá con otras palabras o elegí una de las opciones. También podés escribir a " + MAIL_INGRESO + " o llamar al 0351-4348394.",
     saludo: "¡Hola! ¿En qué te puedo ayudar?",
@@ -49,7 +55,7 @@
         pregunta: "Pasos para ingresar",
         palabras: ["ingreso", "ingresar", "ingresante", "ingresantes", "pasos", "etapas", "empezar", "nuevo alumno", "quiero estudiar", "requisitos"],
         respuesta:
-          "Para ser estudiante de la UPC (Licenciatura en Entrenamiento y Actividad Física, ciclo lectivo 2027) hay 4 etapas. Cada una tiene sus fechas, requisitos y tareas:",
+          "Para ser estudiante de la UPC (Licenciatura en Entrenamiento y Actividad Física y Profesorado de Educación Física, ciclo lectivo 2027) hay 4 etapas. Cada una tiene sus fechas, requisitos y tareas:",
         pasos: [
           "Preinscripción online (aspirante): completar los datos, subir la foto, descargar la ficha médica y enviar la documentación por mail. Del 1/12/2026 al 21/12/2026.",
           "Curso de Introducción a los Estudios Universitarios (CIEU): 3, 4 y 5 de marzo de 2027.",
@@ -61,9 +67,9 @@
       {
         id: "preinscripcion-fechas",
         pregunta: "Fechas de preinscripción",
-        palabras: ["preinscripcion", "preinscripciones", "preinscribirme", "preinscribir", "inscribirme", "inscripcion", "hasta cuando", "cierre", "fecha limite", "plazo", "entrenamiento", "actividad fisica", "licenciatura"],
+        palabras: ["preinscripcion", "preinscripciones", "preinscribirme", "preinscribir", "inscribirme", "inscripcion", "preinscribo", "hasta cuando", "cierre", "fecha limite", "plazo"],
         respuesta:
-          "La preinscripción online a la Licenciatura en Entrenamiento y Actividad Física (ciclo lectivo 2027) se hace en Guaraní del 1/12/2026 al 21/12/2026. Se realiza todo de manera virtual.",
+          "La preinscripción online para el ciclo lectivo 2027 se hace en Guaraní del 1/12/2026 al 21/12/2026, tanto para la Licenciatura en Entrenamiento y Actividad Física como para el Profesorado de Educación Física. Se realiza todo de manera virtual.",
         fuente: DOC + ", pág. 1"
       },
       {
@@ -138,7 +144,7 @@
         pasos: [
           "Usá un correo personal de uso habitual, para que la Universidad pueda comunicarse con vos.",
           "Asunto: «Preinscripción Apellido/s, Nombre/s, DNI del aspirante y nombre de la carrera».",
-          "Nombrá cada archivo con nombre y apellido, DNI, detalle de la documentación y nombre de la carrera.",
+          "Nombrá cada archivo con nombre y apellido, DNI, detalle de la documentación y nombre de la carrera. Ejemplo: «Certificado analítico secundario - Romero, Laura 40.555.555 – Profesorado de Educación Física».",
           "Mandá los documentos como archivos adjuntos en PDF. No los pegues en el cuerpo del mail, no uses carpeta compartida ni formatos comprimidos (ZIP, RAR). Si los archivos no van adjuntos, el correo se rechaza."
         ],
         enlaces: [{ texto: "Escribir a " + MAIL_INGRESO, url: "mailto:" + MAIL_INGRESO }],
@@ -215,8 +221,8 @@
         pregunta: "Título que otorga la carrera",
         palabras: ["titulo", "que titulo", "tuaf", "titulo intermedio", "tecnico universitario", "tecnica universitaria"],
         respuesta:
-          "La Licenciatura en Entrenamiento y Actividad Física tiene un título intermedio: Técnica/o Universitaria/o en Actividad Física (TUAF).",
-        fuente: DOC + ", pág. 1"
+          "La Licenciatura en Entrenamiento y Actividad Física tiene un título intermedio: Técnica/o Universitaria/o en Actividad Física (TUAF). El documento informativo del Profesorado de Educación Física no menciona un título intermedio; para otras consultas sobre títulos, comunicate con la facultad.",
+        fuente: "doc_LEAF.pdf, pág. 1 (el doc_PEF.pdf no menciona título intermedio)"
       },
       {
         id: "contacto",
@@ -256,9 +262,10 @@
       {
         id: "carreras",
         pregunta: "Carreras",
-        palabras: ["carrera", "carreras", "que se puede estudiar", "ofrecen", "oferta academica", "planes de estudio"],
-        respuesta: "El listado de carreras está en la opción «Carreras» del menú superior de la web.",
-        fuente: "Menú principal de la web (opción «Carreras»)"
+        palabras: ["carrera", "carreras", "profesorado", "licenciatura", "entrenamiento", "actividad fisica", "que se puede estudiar", "ofrecen", "oferta academica", "planes de estudio"],
+        respuesta:
+          "La información de ingreso 2027 de este asistente corresponde a la Licenciatura en Entrenamiento y Actividad Física y al Profesorado de Educación Física. El listado completo de carreras está en la opción «Carreras» del menú superior de la web.",
+        fuente: DOC + ", pág. 1; menú principal de la web (opción «Carreras»)"
       },
       {
         id: "tramites",
