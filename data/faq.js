@@ -19,6 +19,9 @@
  *    (Licenciatura en Entrenamiento y Actividad Física)
  *  - doc_PEF.pdf: mismo documento para el Profesorado de Educación Física
  *
+ *  - Instructivo_Preinscripciones_UPC_en_SIU_Guaraní_2027.pdf: guía de SIU-Guaraní (cohorte 2027),
+ *    válida para todas las carreras de la UPC
+ *
  * Los dos documentos coinciden en fechas, pasos, documentación, mail y links, por eso las
  * respuestas de ingreso valen para ambas carreras. Si algún día difieren, separar la entrada
  * en una por carrera.
@@ -29,6 +32,9 @@
 (function () {
   var DOC = "Documentos informativos de preinscripción 2027 (doc_LEAF.pdf y doc_PEF.pdf)";
   var MAIL_INGRESO = "ingreso.fef@upc.edu.ar";
+  var GUA = "Instructivo SIU-Guaraní Cohorte 2027";
+  var URL_PREINSC = "https://upc.psi.unc.edu.ar/preinscripcion";
+  var URL_AUTOGESTION = "https://upc.psi.unc.edu.ar/autogestion/";
 
   window.FAQ_DATA = {
     bienvenida:
@@ -42,6 +48,7 @@
       "ingreso-2027",
       "preinscripcion-fechas",
       "preinscripcion-como",
+      "guarani-sin-usuario",
       "documentacion-preinscripcion",
       "ficha-medica",
       "cieu",
@@ -79,14 +86,120 @@
         respuesta:
           "Se hace todo de forma virtual, en Guaraní. Si no cumplís estos pasos, no se habilita el acceso a las siguientes instancias administrativas del ingreso.",
         pasos: [
-          "Leé el instructivo para completar el formulario de preinscripción online.",
+          "Leé el instructivo para completar el formulario de preinscripción online. Si es tu primera vez, preguntame «crear usuario» y te explico cómo registrarte en Guaraní; si ya tenés usuario, preguntame «ya tengo usuario Guaraní».",
           "Completá el formulario en Guaraní (del 1/12/2026 al 21/12/2026).",
           "Adjuntá en el formulario, en PDF, tu Documento de Identidad o Pasaporte y una foto carnet digital.",
           "Cargá los datos para la ficha médica y descargala (el link se habilita desde el 1/12/2026).",
           "Enviá por mail la documentación que corresponde a tu perfil (egresado/a, mayor de 25 años o extranjero/a)."
         ],
-        enlaces: [{ texto: "Instructivo de preinscripción online", url: "https://bit.ly/4iTlRIg" }],
-        fuente: DOC + ", págs. 1 y 2"
+        enlaces: [
+          { texto: "Instructivo de preinscripción online", url: "https://bit.ly/4iTlRIg" },
+          { texto: "Preinscripción en Guaraní (primera vez)", url: URL_PREINSC }
+        ],
+        fuente: DOC + ", págs. 1 y 2; " + GUA
+      },
+      {
+        id: "guarani-sin-usuario",
+        pregunta: "Crear usuario en Guaraní (primera vez)",
+        palabras: ["crear usuario", "crear un usuario", "crear mi usuario", "creo mi usuario", "creo el usuario", "creo usuario", "usuario de guarani", "como me registro", "crear cuenta", "registrarme", "registrarse", "registro", "no tengo usuario", "sin usuario", "primera vez", "nuevo usuario", "usuario nuevo", "activar cuenta", "activar mi cuenta", "link de activacion", "no me llego el mail", "no me llega el mail", "spam", "firefox", "navegador"],
+        respuesta:
+          "Si nunca te inscribiste en Guaraní, tenés que crear tu usuario. Se puede hacer solo con tu DNI. El navegador recomendado es Mozilla Firefox: con otros pueden fallar algunos componentes del sistema.",
+        pasos: [
+          "Entrá a la página de preinscripción y hacé clic en «Registrarse».",
+          "Completá tus datos personales: género, fecha de nacimiento, nacionalidad, país emisor y tipo y número de documento (sin puntos ni espacios). Si sos extranjero/a, podés registrarte con el pasaporte.",
+          "Escribí tus apellidos y nombres completos, en mayúsculas y tal como figuran en tu documento. «Nombre de pila elegido» se completa solo si hiciste el cambio de identidad o autopercibida según la Ley N° 26.743 de Identidad de Género.",
+          "Completá los datos del usuario: pregunta y respuesta secreta (te sirven para recuperar el acceso), e-mail que revises seguido (mejor una cuenta de Gmail) escrito dos veces, y una clave segura escrita dos veces.",
+          "Marcá «No soy un robot» y hacé clic en «Generar usuario».",
+          "Vas a recibir un mail con un enlace para activar tu cuenta. Si no lo ves en la bandeja de entrada, revisá Correo no deseado o Spam. Si no llegó, podés pedir el reenvío desde el link que aparece en la pantalla.",
+          "Entrá al enlace del mail. El sistema te lleva a Guaraní para confirmar tu usuario (que es tu número de DNI) y establecer tu contraseña.",
+          "Después seguí con la elección de la carrera. Preguntame «elegir carrera en Guaraní»."
+        ],
+        enlaces: [{ texto: "Preinscripción en Guaraní (Registrarse)", url: URL_PREINSC }],
+        fuente: GUA + ", págs. 2 a 5"
+      },
+      {
+        id: "guarani-con-usuario",
+        pregunta: "Ya tengo usuario Guaraní",
+        palabras: ["ya tengo usuario", "ya tengo cuenta", "ya tengo mi usuario", "tengo usuario guarani", "ya me inscribi", "ya cursé", "ya curse", "ya estudie", "isep", "politecnico", "instituto politecnico", "cuenta activa", "iniciar sesion"],
+        respuesta:
+          "Si antes te inscribiste o cursaste una propuesta en la UPC, el ISEP o el Instituto Politécnico a través de Guaraní y tu cuenta está activa, no crees un usuario nuevo. Ingresá a Guaraní Autogestión con tus credenciales.",
+        pasos: [
+          "En el menú superior, entrá a «Trámites» y después a «Preinscripción a Propuestas».",
+          "Hacé clic en «Elegir propuesta». En «Responsable Académica» elegí la facultad donde se dicta la carrera, en «Propuesta» elegí la carrera, verificá Ubicación y Modalidad, y hacé clic en «Aceptar».",
+          "Completá la información de cada pestaña del menú lateral y subí tu documentación. Preguntame «cómo subo el DNI» y «qué foto subo» para ver los requisitos.",
+          "Hacé clic en «Finalizar» (arriba a la derecha) para generar el PDF del formulario de preinscripción. Preguntame «finalizar preinscripción» para ver qué sigue."
+        ],
+        enlaces: [{ texto: "Guaraní Autogestión", url: URL_AUTOGESTION }],
+        fuente: GUA + ", págs. 11 a 16"
+      },
+      {
+        id: "guarani-recuperar",
+        pregunta: "Olvidé mi contraseña de Guaraní",
+        palabras: ["olvide mi contrasena", "olvide la contrasena", "olvide mi clave", "recuperar contrasena", "recuperar clave", "recuperar cuenta", "recuperar acceso", "no puedo ingresar", "no puedo entrar", "no puedo acceder", "no me deja ingresar", "pregunta secreta", "respuesta secreta", "cambiar contrasena"],
+        respuesta:
+          "En la pantalla de ingreso de Guaraní hay un link «Olvidé mi contraseña». Para recuperar el acceso te va a servir la pregunta y respuesta secreta que elegiste al crear tu usuario. Si seguís sin poder ingresar, escribí a " + MAIL_INGRESO + ".",
+        enlaces: [
+          { texto: "Preinscripción en Guaraní", url: URL_PREINSC },
+          { texto: "Escribir a " + MAIL_INGRESO, url: "mailto:" + MAIL_INGRESO }
+        ],
+        fuente: GUA + ", págs. 2 y 3 (el instructivo no detalla el paso a paso de la recuperación)"
+      },
+      {
+        id: "guarani-elegir-carrera",
+        pregunta: "Elegir carrera en Guaraní",
+        palabras: ["elegir carrera", "elijo la carrera", "elijo carrera", "elijo la propuesta", "elegir mi carrera", "elegir propuesta", "elegir la carrera", "seleccionar carrera", "seleccionar propuesta", "responsable academica", "propuesta", "ubicacion", "pestanas", "datos adicionales", "completar pestanas", "completar la informacion", "menu lateral"],
+        respuesta:
+          "Una vez que ingresaste a Guaraní, tenés que elegir la carrera y completar tus datos:",
+        pasos: [
+          "En la pantalla de preinscripción, hacé clic en «Elegir propuesta».",
+          "En «Responsable Académica» elegí la unidad académica o facultad donde se dicta la carrera. En «Propuesta» elegí la carrera que querés cursar.",
+          "Verificá la Ubicación y la Modalidad, y hacé clic en «Aceptar».",
+          "Completá cada pestaña del menú lateral izquierdo: Datos adicionales, Datos principales, Datos personales, Financiamiento de estudios, Situación laboral, Situación familiar, Estudios, Tecnología, Deportes, Idiomas, Discapacidad, Datos de salud y Documentación.",
+          "Los campos con (*) son obligatorios. No hace falta cargarlos todos en una sola sesión: podés guardar y seguir después."
+        ],
+        fuente: GUA + ", págs. 6 y 7 (y 11 a 13)"
+      },
+      {
+        id: "guarani-dni",
+        pregunta: "Cómo subo el DNI",
+        palabras: ["subir dni", "subo el dni", "cargar dni", "foto del dni", "escanear", "escaneo", "frente y dorso", "dni tarjeta", "dni en tramite", "constancia de dni", "tamano maximo", "tamano", "puede pesar", "cuanto pesa", "pesar", "peso", "2 mb", "2mb", "peso del archivo", "extensiones", "formato del archivo", "archivo muy pesado", "documento de identidad"],
+        respuesta:
+          "En la pestaña «Documentación» de Guaraní se sube la copia del DNI. Cada archivo puede pesar hasta 2 MB. Los formatos aceptados son pdf, doc, docx, odt, png, jpg, jpeg, gif y bmp.",
+        pasos: [
+          "Subí un único archivo en PDF que tenga el frente y el dorso del DNI.",
+          "El único documento válido es el DNI tarjeta vigente (el último ejemplar tramitado).",
+          "No se aceptan DNI de menores de 14 años ni constancias de DNI en trámite.",
+          "Usá una aplicación de escaneo desde el celular para unir ambas caras en una sola página. La imagen tiene que ser nítida, plana (sin tomas en perspectiva ni diagonales) y legible completa, como una fotocopia."
+        ],
+        fuente: GUA + ", págs. 7, 8, 13 y 14 (para pasaporte, el instructivo solo lo menciona en el registro: si sos extranjero/a, consultá a " + MAIL_INGRESO + ")"
+      },
+      {
+        id: "guarani-foto",
+        pregunta: "Qué foto subo",
+        palabras: ["foto", "foto carnet", "foto tipo carnet", "foto 4x4", "foto 3x3", "selfie", "selfies", "foto personal", "foto del rostro", "foto blanco y negro", "anteojos"],
+        respuesta:
+          "En la pestaña «Documentación» de Guaraní también se sube una foto personal tipo carnet (máximo 2 MB). Tiene que cumplir con esto:",
+        pasos: [
+          "Fotografía actual, con fondo claro y liso.",
+          "Encuadre cuadrado (proporción 3x3 o 4x4 cm), de frente, centrada, con buena iluminación y el rostro completamente despejado.",
+          "No se aceptan selfies, tomas con el torso descubierto, anteojos de sol u otros accesorios que oculten rasgos, ni fotos en blanco y negro o con filtros."
+        ],
+        fuente: GUA + ", págs. 7, 8, 13 y 14"
+      },
+      {
+        id: "guarani-finalizar",
+        pregunta: "Finalizar la preinscripción",
+        palabras: ["finalizar", "como finalizo", "como finalizar", "terminar la preinscripcion", "termino la preinscripcion", "finalizar preinscripcion", "enviar preinscripcion", "realizar preinscripcion", "reabrir", "reabrir preinscripcion", "cambiar algo", "modificar", "corregir", "pestana en rojo", "falta un campo", "campo obligatorio", "formulario pdf", "descargar formulario", "comprobante", "imprimir", "firmado"],
+        respuesta:
+          "Cuando completes todas las pestañas y adjuntes los archivos, hacé clic en el botón de arriba a la derecha. En el instructivo figura como «Enviar preinscripción» en el caso de usuarios nuevos y como «Finalizar» en el de usuarios que ya tenían cuenta; es el mismo paso.",
+        pasos: [
+          "Si todos los datos están completos, el sistema genera el PDF del formulario de preinscripción. Descargalo.",
+          "Si falta algún campo obligatorio, la preinscripción no se cierra y el sistema marca en rojo la pestaña que tenés que revisar.",
+          "Si después necesitás hacer cambios o preinscribirte a otra propuesta, elegí «Reabrir Preinscripción», hacé el cambio, guardalo y volvé a presionar «Finalizar».",
+          "Con el formulario descargado, tenés que hacer el CIEU y después presentar toda la documentación en papel para poder matricularte. Preguntame «CIEU» y «matriculación» para ver las fechas.",
+          "La pantalla de inicio de SIU-Preinscripción aclara que la preinscripción no está completa hasta que presentes la documentación y el formulario obtenido del sistema, firmado por vos, en Sección Alumnos de la Facultad."
+        ],
+        fuente: GUA + ", págs. 2, 9, 10, 15 y 16"
       },
       {
         id: "documentacion-preinscripcion",
@@ -95,7 +208,7 @@
         respuesta:
           "En la preinscripción se presenta documentación en dos lugares. Escribime «egresado», «mayor de 25» o «extranjero» para ver qué corresponde a tu perfil.",
         pasos: [
-          "En el formulario de Guaraní (en PDF): Documento de Identidad o Pasaporte y foto carnet digital.",
+          "En el formulario de Guaraní: copia del DNI (frente y dorso en un único PDF) y foto carnet digital, con un máximo de 2 MB por archivo. Preguntame «cómo subo el DNI» o «qué foto subo» para ver los requisitos.",
           "Por mail a " + MAIL_INGRESO + " (en PDF), según tu perfil: egresado/a de secundario, mayor de 25 años sin secundario, o persona extranjera con estudios en el exterior."
         ],
         enlaces: [{ texto: "Escribir a " + MAIL_INGRESO, url: "mailto:" + MAIL_INGRESO }],
@@ -247,7 +360,7 @@
       {
         id: "autogestion",
         pregunta: "Autogestión y Siu-Guaraní",
-        palabras: ["autogestion", "siu", "tutorial", "tutoriales", "usuario", "clave", "notas"],
+        palabras: ["autogestion", "siu", "tutorial", "tutoriales", "notas"],
         respuesta:
           "El acceso para estudiantes está en «Autogestión Estudiantes y Docentes». Para aprender a usar el sistema, mirá «Tutoriales Siu-Guaraní». Los dos accesos están en la página de inicio de la web.",
         fuente: "Página de inicio de la web (accesos de autogestión y tutoriales)"
