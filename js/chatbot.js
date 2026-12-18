@@ -44,6 +44,19 @@
       });
       burbuja.appendChild(lista);
     }
+    if (entrada && entrada.enlaces && entrada.enlaces.length) {
+      var contenedor = crear("div", "msg__enlaces");
+      entrada.enlaces.forEach(function (enlace) {
+        // Solo se aceptan enlaces https: o mailto: definidos en faq.js
+        if (!/^(https:\/\/|mailto:)/.test(enlace.url)) return;
+        var a = crear("a", "", enlace.texto);
+        a.href = enlace.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        contenedor.appendChild(a);
+      });
+      burbuja.appendChild(contenedor);
+    }
     if (entrada && entrada.fuente) {
       burbuja.appendChild(crear("span", "msg__fuente", "Fuente: " + entrada.fuente));
     }

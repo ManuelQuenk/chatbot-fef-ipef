@@ -102,6 +102,8 @@ button { font: inherit; cursor: pointer; }
 .msg li + li { margin-top: 4px; }
 .msg--bot { align-self: flex-start; background: var(--gris); border-bottom-left-radius: 4px; }
 .msg--usuario { align-self: flex-end; background: var(--azul); color: var(--blanco); border-bottom-right-radius: 4px; }
+.msg__enlaces { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.msg__enlaces a { color: var(--azul-oscuro); font-weight: 600; text-decoration: underline; }
 .msg__fuente { display: block; margin-top: 8px; font-size: .78rem; color: var(--texto-suave); }
 
 .sugerencias {

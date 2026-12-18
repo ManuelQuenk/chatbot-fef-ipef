@@ -1,6 +1,6 @@
 # Asistente virtual para ingresantes
 
-Prototipo local de chatbot en español (HTML + CSS + JavaScript, sin dependencias ni servidor).
+Prototipo local de chatbot (HTML + CSS + JavaScript, sin dependencias ni servidor).
 La captura de la web de la facultad (`assets/fondo.png`) se usa solo como fondo de demostración.
 
 ## Cómo probarlo
