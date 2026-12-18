@@ -1,5 +1,5 @@
 /*
- * Interfaz del chatbot. Todo el texto se inserta con textContent (nunca innerHTML),
+ * Interfaz del chatbot. Todo el texto se inserta con textContent,
  * así que lo que escriba el usuario no puede ejecutar código en la página.
  * No se envía ni guarda nada: todo ocurre en el navegador.
  */
