@@ -64,8 +64,50 @@
     bajar();
   }
 
+  // --- Indicador "escribiendo…" ---
+  var pensando = false;
+  var reducirMovimiento = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function crearIndicador() {
+    var burbuja = crear("div", "msg msg--bot msg--escribiendo");
+    burbuja.setAttribute("role", "status");
+    burbuja.appendChild(crear("span", "solo-lectores", "El asistente está escribiendo"));
+    for (var i = 0; i < 3; i++) {
+      var punto = crear("span", "punto");
+      punto.setAttribute("aria-hidden", "true");
+      burbuja.appendChild(punto);
+    }
+    return burbuja;
+  }
+
+  function actualizarEstadoEntrada() {
+    campo.disabled = pensando;
+    formulario.querySelector("button").disabled = pensando;
+    var chips = sugerencias.querySelectorAll("button");
+    for (var i = 0; i < chips.length; i++) chips[i].disabled = pensando;
+    if (!pensando && !panel.hidden) campo.focus();
+  }
+
+  // Muestra los puntitos un momento (más tiempo si la respuesta es larga) y luego responde.
+  function responderConPausa(texto, entrada) {
+    if (pensando) return;
+    pensando = true;
+    actualizarEstadoEntrada();
+    var indicador = crearIndicador();
+    registro.appendChild(indicador);
+    bajar();
+    var espera = reducirMovimiento ? 250 : 600 + Math.min(texto.length * 4, 900);
+    setTimeout(function () {
+      registro.removeChild(indicador);
+      mensajeBot(texto, entrada);
+      pensando = false;
+      actualizarEstadoEntrada();
+    }, espera);
+  }
+
   function responderConEntrada(entrada) {
-    mensajeBot(entrada.respuesta, entrada);
+    responderConPausa(entrada.respuesta, entrada);
   }
 
   function mostrarSugerencias() {
@@ -76,6 +118,7 @@
       var boton = crear("button", "", entrada.pregunta);
       boton.type = "button";
       boton.addEventListener("click", function () {
+        if (pensando) return;
         mensajeUsuario(entrada.pregunta);
         responderConEntrada(entrada);
       });
@@ -84,20 +127,21 @@
   }
 
   function procesar(consulta) {
-    if (Motor.esSaludo(consulta)) return mensajeBot(datos.saludo);
-    if (Motor.esAgradecimiento(consulta)) return mensajeBot(datos.gracias);
+    if (Motor.esSaludo(consulta)) return responderConPausa(datos.saludo);
+    if (Motor.esAgradecimiento(consulta)) return responderConPausa(datos.gracias);
     var entrada = Motor.buscar(consulta, datos.entradas);
     if (entrada) responderConEntrada(entrada);
-    else mensajeBot(datos.noEncontrado);
+    else responderConPausa(datos.noEncontrado);
   }
 
   formulario.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (pensando) return;
     var texto = campo.value.trim();
     if (!texto) return;
     campo.value = "";
     mensajeUsuario(texto);
-    setTimeout(function () { procesar(texto); }, 300);
+    procesar(texto);
   });
 
   function abrir() {

@@ -102,6 +102,28 @@ button { font: inherit; cursor: pointer; }
 .msg li + li { margin-top: 4px; }
 .msg--bot { align-self: flex-start; background: var(--gris); border-bottom-left-radius: 4px; }
 .msg--usuario { align-self: flex-end; background: var(--azul); color: var(--blanco); border-bottom-right-radius: 4px; }
+/* Indicador "escribiendo…" */
+.msg--escribiendo {
+  display: flex; align-items: center; gap: 5px;
+  padding: 14px 16px;
+}
+.msg--escribiendo .punto {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #8aa3b0;
+  animation: pensando 1.2s ease-in-out infinite;
+}
+.msg--escribiendo .punto:nth-of-type(2) { animation-delay: .18s; }
+.msg--escribiendo .punto:nth-of-type(3) { animation-delay: .36s; }
+
+@keyframes pensando {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+.entrada input:disabled { background: #f4f6f7; }
+.sugerencias button:disabled, .entrada button:disabled { opacity: .55; cursor: default; }
+
 .msg__enlaces { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
 .msg__enlaces a { color: var(--azul-oscuro); font-weight: 600; text-decoration: underline; }
 .msg__fuente { display: block; margin-top: 8px; font-size: .78rem; color: var(--texto-suave); }
@@ -158,4 +180,5 @@ button { font: inherit; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
+  .msg--escribiendo .punto { animation: none; opacity: .7; }
 }
