@@ -38,7 +38,7 @@
 
   window.FAQ_DATA = {
     bienvenida:
-      "¡Hola! Soy el asistente virtual para ingresantes. Puedo ayudarte con el ingreso 2027 a la Licenciatura en Entrenamiento y Actividad Física y al Profesorado de Educación Física: fechas, documentación, ficha médica y más. ¿Qué necesitás saber?",
+      "¡Hola! Soy el asistente virtual para ingresantes. Puedo ayudarte con el ingreso 2027 a la Licenciatura en Entrenamiento y Actividad Física y al Profesorado de Educación Física: fechas (escribí «fechas» para ver el calendario completo), documentación, ficha médica y más. ¿Qué necesitás saber?",
     noEncontrado:
       "No encontré una respuesta para eso. Probá con otras palabras o elegí una de las opciones. También podés escribir a " + MAIL_INGRESO + " o llamar al 0351-4348394.",
     saludo: "¡Hola! ¿En qué te puedo ayudar?",
@@ -46,6 +46,7 @@
 
     sugeridas: [
       "ingreso-2027",
+      "fechas",
       "preinscripcion-fechas",
       "preinscripcion-como",
       "guarani-sin-usuario",
@@ -58,7 +59,34 @@
 
     entradas: [
       {
+        id: "fechas",
+        pregunta: "Fechas importantes",
+        palabras: ["fecha", "fechas limite", "fecha limite", "fechas importantes", "fechas clave", "cronograma", "calendario de ingreso", "linea de tiempo", "vencimiento", "vence"],
+        excluir: ["fecha de nacimiento", "fecha de emision", "fecha de vencimiento del dni", "fecha de modificacion"],
+        bonus: 20,
+        respuesta:
+          "Estas son las fechas del ingreso 2027 a la Licenciatura en Entrenamiento y Actividad Física y al Profesorado de Educación Física (son las mismas en los dos documentos).:",
+        cronograma: [
+          { etiqueta: "Preinscripción online en Guaraní", texto: "del 1/12/2026 al 21/12/2026", pag: "pág. 1" },
+          { etiqueta: "Ficha médica completa y firmada", texto: "el link se habilita desde el 1/12/2026 y tiene que estar lista antes del 8/3/2027. ¡Pedí el turno médico cuanto antes!", pag: "pág. 2" },
+          { etiqueta: "CIEU (curso de ingreso)", texto: "3, 4 y 5 de marzo de 2027", pag: "pág. 3" },
+          { etiqueta: "Matriculación (entrega de documentación en papel)", texto: "del 8/3/2027 al 12/3/2027", pag: "pág. 3" },
+          { etiqueta: "Inicio de cursado", texto: "22/3/2027", pag: "pág. 4" }
+        ],
+        aviso: "Importante: pedí el turno médico para la ficha médica lo antes posible.",
+        nota:
+          "El envío de la documentación por mail no tiene una fecha propia, pero el CIEU exige tener hecha la preinscripción y ese envío, así que conviene mandarla apenas completes el formulario. Estas fechas valen solo para estas dos carreras: en otras carreras el CIEU y la matriculación cambian, y figuran en su documento informativo.",
+        enlaces: [
+          { texto: "Documento informativo: Licenciatura en Entrenamiento y Actividad Física", url: "https://drive.google.com/file/d/1ABQ49EA6xZkyHC7TjB7NLbS4RFS9O68e/view?usp=drive_link" },
+          { texto: "Documento informativo: Profesorado de Educación Física", url: "https://drive.google.com/file/d/1G4-FYBH5og0PZSGCQk0cDiwFzOTbdehD/view?usp=drive_link" },
+          { texto: "Documentos informativos de todas las carreras", url: "https://ingreso.upc.edu.ar/documentos-informativos-por-carrera/" },
+          { texto: "Web de ingreso de la UPC", url: "https://ingreso.upc.edu.ar/" }
+        ],
+        fuente: "doc_LEAF.pdf y doc_PEF.pdf (páginas indicadas en cada fecha); ingreso.upc.edu.ar (Fechas y plazos)"
+      },
+      {
         id: "ingreso-2027",
+        sugerir: ["fechas"],
         pregunta: "Pasos para ingresar",
         palabras: ["ingreso", "ingresar", "ingresante", "ingresantes", "pasos", "etapas", "empezar", "nuevo alumno", "quiero estudiar", "requisitos"],
         respuesta:
@@ -73,6 +101,7 @@
       },
       {
         id: "preinscripcion-fechas",
+        sugerir: ["fechas"],
         pregunta: "Fechas de preinscripción",
         palabras: ["preinscripcion", "preinscripciones", "preinscribirme", "preinscribir", "inscribirme", "inscripcion", "preinscribo", "hasta cuando", "cierre", "fecha limite", "plazo"],
         respuesta:
@@ -81,6 +110,7 @@
       },
       {
         id: "preinscripcion-como",
+        sugerir: ["fechas"],
         pregunta: "Cómo me preinscribo",
         palabras: ["como me preinscribo", "como preinscribirme", "como me inscribo", "como me anoto", "formulario", "guarani", "instructivo", "completar datos"],
         respuesta:
@@ -188,6 +218,7 @@
       },
       {
         id: "guarani-finalizar",
+        sugerir: ["fechas"],
         pregunta: "Finalizar la preinscripción",
         palabras: ["finalizar", "como finalizo", "como finalizar", "terminar la preinscripcion", "termino la preinscripcion", "finalizar preinscripcion", "enviar preinscripcion", "realizar preinscripcion", "reabrir", "reabrir preinscripcion", "cambiar algo", "modificar", "corregir", "pestana en rojo", "falta un campo", "campo obligatorio", "formulario pdf", "descargar formulario", "comprobante", "imprimir", "firmado"],
         respuesta:
@@ -265,14 +296,16 @@
       },
       {
         id: "ficha-medica",
+        sugerir: ["fechas"],
         pregunta: "Ficha médica",
-        palabras: ["ficha medica", "ficha", "medico", "medica", "turno medico", "estudios medicos", "certificado medico"],
+        palabras: ["ficha medica", "ficha", "medico", "medica", "turno medico", "turnos medicos", "pedir turno", "sacar turno", "estudios medicos", "certificado medico"],
+        aviso: "Importante: pedí el turno médico lo antes posible, así tenés la ficha completa antes del 8/3/2027.",
         respuesta:
-          "La ficha médica se carga y se descarga desde un link que se habilita desde el 1/12/2026. Se recomienda pedir los turnos médicos con anticipación, para tenerla completa antes del 8/3/2027.",
+          "La ficha médica se carga y se descarga desde un link que se habilita desde el 1/12/2026. El documento recomienda pedir los turnos médicos con anticipación, para tenerla completa antes del 8/3/2027.",
         pasos: [
           "Ingresá al link, registrate y subí una foto.",
           "Descargá la Ficha Médica Completa.",
-          "Pedí turno para hacerte los estudios.",
+          "Pedí turno cuanto antes para hacerte los estudios.",
           "Pedile a un médico de una institución estatal o privada que la firme. Tiene que estar hecha con fecha posterior a la preinscripción. Si tenés una patología o tomás medicación crónica, adjuntá un certificado médico.",
           "Entregala completa (original y copia) cuando te matricules, del 8/3/2027 al 12/3/2027."
         ],
@@ -281,6 +314,7 @@
       },
       {
         id: "cieu",
+        sugerir: ["fechas"],
         pregunta: "CIEU (curso de ingreso)",
         palabras: ["cieu", "curso de introduccion", "curso de ingreso", "introduccion a los estudios", "material de estudio", "modalidad"],
         respuesta:
@@ -293,6 +327,7 @@
       },
       {
         id: "matriculacion",
+        sugerir: ["fechas"],
         pregunta: "Matriculación e inscripción a la carrera",
         palabras: ["matriculacion", "matricula", "matricularme", "entregar", "carpeta", "carpeta naranja", "colgante", "autorizacion", "otra persona", "8 de marzo", "no puedo ir"],
         respuesta:
@@ -323,6 +358,7 @@
       },
       {
         id: "inicio-cursado",
+        sugerir: ["fechas"],
         pregunta: "Inicio de clases",
         palabras: ["inicio de clases", "comienzo de clases", "cuando empiezan", "empiezan las clases", "empieza la cursada", "inicio de cursado", "cursado", "cursada", "unidades curriculares", "inscribirme a materias", "anotarme a materias"],
         respuesta:
@@ -351,6 +387,7 @@
       },
       {
         id: "calendario",
+        sugerir: ["fechas"],
         pregunta: "Calendario académico",
         palabras: ["calendario", "calendario academico", "examenes", "mesas de examen"],
         respuesta:

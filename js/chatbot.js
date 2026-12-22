@@ -28,6 +28,17 @@
     registro.scrollTop = registro.scrollHeight;
   }
 
+  function buscarPorId(id) {
+    return datos.entradas.filter(function (e) { return e.id === id; })[0];
+  }
+
+  // Cronograma: una línea por fecha, con la página del documento de donde sale
+  function lineasCronograma(items) {
+    return items.map(function (it) {
+      return it.etiqueta + ": " + it.texto + (it.pag ? " (" + it.pag + ")" : "");
+    });
+  }
+
   function mensajeUsuario(texto) {
     registro.appendChild(crear("div", "msg msg--usuario", texto));
     bajar();
@@ -37,12 +48,19 @@
     var burbuja = crear("div", "msg msg--bot");
     burbuja.appendChild(crear("p", "", texto));
 
-    if (entrada && entrada.pasos && entrada.pasos.length) {
+    var pasos = entrada && (entrada.pasos || (entrada.cronograma && lineasCronograma(entrada.cronograma)));
+    if (pasos && pasos.length) {
       var lista = crear("ol");
-      entrada.pasos.forEach(function (paso) {
+      pasos.forEach(function (paso) {
         lista.appendChild(crear("li", "", paso));
       });
       burbuja.appendChild(lista);
+    }
+    if (entrada && entrada.aviso) {
+      burbuja.appendChild(crear("p", "msg__aviso", entrada.aviso));
+    }
+    if (entrada && entrada.nota) {
+      burbuja.appendChild(crear("p", "", entrada.nota));
     }
     if (entrada && entrada.enlaces && entrada.enlaces.length) {
       var contenedor = crear("div", "msg__enlaces");
@@ -59,6 +77,22 @@
     }
     if (entrada && entrada.fuente) {
       burbuja.appendChild(crear("span", "msg__fuente", "Fuente: " + entrada.fuente));
+    }
+    if (entrada && entrada.sugerir && entrada.sugerir.length) {
+      var relacionadas = crear("div", "msg__sugeridas");
+      entrada.sugerir.forEach(function (id) {
+        var otra = buscarPorId(id);
+        if (!otra) return;
+        var b = crear("button", "", otra.pregunta);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (pensando) return;
+          mensajeUsuario(otra.pregunta);
+          responderConEntrada(otra);
+        });
+        relacionadas.appendChild(b);
+      });
+      if (relacionadas.childNodes.length) burbuja.appendChild(relacionadas);
     }
     registro.appendChild(burbuja);
     bajar();
@@ -86,6 +120,8 @@
     formulario.querySelector("button").disabled = pensando;
     var chips = sugerencias.querySelectorAll("button");
     for (var i = 0; i < chips.length; i++) chips[i].disabled = pensando;
+    var relacionadas = registro.querySelectorAll(".msg__sugeridas button");
+    for (var j = 0; j < relacionadas.length; j++) relacionadas[j].disabled = pensando;
     if (!pensando && !panel.hidden) campo.focus();
   }
 
@@ -113,7 +149,7 @@
   function mostrarSugerencias() {
     sugerencias.textContent = "";
     datos.sugeridas.forEach(function (id) {
-      var entrada = datos.entradas.filter(function (e) { return e.id === id; })[0];
+      var entrada = buscarPorId(id);
       if (!entrada) return;
       var boton = crear("button", "", entrada.pregunta);
       boton.type = "button";

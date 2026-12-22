@@ -126,6 +126,24 @@ button { font: inherit; cursor: pointer; }
 
 .msg__enlaces { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
 .msg__enlaces a { color: var(--azul-oscuro); font-weight: 600; text-decoration: underline; }
+.msg__aviso {
+  font-weight: 700;
+  background: #fff4d6;
+  border-left: 4px solid #e0a100;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.msg__sugeridas { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.msg__sugeridas button {
+  border: 1px solid #d3e4ec;
+  background: #f1f7fa;
+  color: var(--azul-oscuro);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: .82rem;
+}
+.msg__sugeridas button:hover { background: var(--azul-claro); border-color: #b9d6e3; }
+.msg__sugeridas button:disabled { opacity: .55; cursor: default; }
 .msg__fuente { display: block; margin-top: 8px; font-size: .78rem; color: var(--texto-suave); }
 
 

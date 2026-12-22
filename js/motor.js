@@ -22,6 +22,8 @@
     var mejorPuntos = 0;
 
     entradas.forEach(function (entrada) {
+      // «excluir»: frases que descartan la entrada (ej.: "fecha de nacimiento" no es una consulta de calendario)
+      if (entrada.excluir && entrada.excluir.some(function (x) { return q.indexOf(" " + normalizar(x)) !== -1; })) return;
       var puntos = 0;
       entrada.palabras.forEach(function (palabra) {
         var k = normalizar(palabra);
@@ -29,6 +31,8 @@
           puntos += k.indexOf(" ") !== -1 ? 3 : 2; // las frases pesan más
         }
       });
+      // «bonus»: entradas prioritarias (ej.: cualquier consulta con la palabra "fecha")
+      if (puntos > 0 && entrada.bonus) puntos += entrada.bonus;
       if (puntos > mejorPuntos) {
         mejorPuntos = puntos;
         mejor = entrada;
