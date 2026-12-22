@@ -237,7 +237,7 @@
         pregunta: "Documentación a presentar",
         palabras: ["documentacion", "documentos", "papeles", "que necesito", "que tengo que presentar", "que tengo que enviar", "adjuntar", "dni", "pasaporte"],
         respuesta:
-          "En la preinscripción se presenta documentación en dos lugares. Escribime «egresado», «mayor de 25» o «extranjero» para ver qué corresponde a tu perfil.",
+          "En la preinscripción se presenta documentación en dos lugares. Escribime «egresado/a» del secundario, «mayor de 25» o «extranjero» para ver qué corresponde a tu perfil.",
         pasos: [
           "En el formulario de Guaraní: copia del DNI (frente y dorso en un único PDF) y foto carnet digital, con un máximo de 2 MB por archivo. Preguntame «cómo subo el DNI» o «qué foto subo» para ver los requisitos.",
           "Por mail a " + MAIL_INGRESO + " (en PDF), según tu perfil: egresado/a de secundario, mayor de 25 años sin secundario, o persona extranjera con estudios en el exterior."
