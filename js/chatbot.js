@@ -28,6 +28,13 @@
     registro.scrollTop = registro.scrollHeight;
   }
 
+  // Deja a la vista el COMIENZO de la respuesta (en vez de saltar al final), para leerla de arriba
+  // hacia abajo. Si la respuesta es corta, el navegador la deja al fondo como siempre.
+  function mostrarDesdeElInicio(elemento) {
+    var distancia = elemento.getBoundingClientRect().top - registro.getBoundingClientRect().top;
+    registro.scrollTop += distancia - 10;
+  }
+
   function buscarPorId(id) {
     return datos.entradas.filter(function (e) { return e.id === id; })[0];
   }
@@ -95,7 +102,7 @@
       if (relacionadas.childNodes.length) burbuja.appendChild(relacionadas);
     }
     registro.appendChild(burbuja);
-    bajar();
+    mostrarDesdeElInicio(burbuja);
   }
 
   // --- Indicador "escribiendo…" ---

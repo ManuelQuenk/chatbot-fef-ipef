@@ -51,7 +51,7 @@ button { font: inherit; cursor: pointer; }
   position: fixed;
   right: 24px; bottom: 96px;
   width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 120px));
+  height: min(620px, calc(100vh - 120px));
   display: flex; flex-direction: column;
   background: var(--blanco);
   border-radius: 14px;
@@ -83,7 +83,10 @@ button { font: inherit; cursor: pointer; }
 .registro {
   flex: 1;
   overflow-y: auto;
-  padding: 14px;
+  /* abajo queda un margen y el borde se difumina, para separar el chat de las opciones */
+  padding: 14px 14px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
   display: flex; flex-direction: column; gap: 10px;
   background: var(--blanco);
 }
